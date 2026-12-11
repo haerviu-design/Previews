@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f0e0c;color:#f1e9da;font-family:Inter,sans-serif}
+.brass{color:#c9a45c}
+nav{display:flex;align-items:center;justify-content:space-between;padding:28px 72px;border-bottom:1px solid #2a2620}
+.logo{font-family:Anton;font-size:34px;letter-spacing:2px}
+.logo b{color:#c9a45c;font-weight:400}
+.links{display:flex;gap:40px;font-size:15px;color:#b9ae9a;font-weight:500}
+.btn{display:inline-block;background:#c9a45c;color:#14120e;font-weight:700;font-size:15px;padding:14px 26px;border-radius:999px}
+.ghost{background:transparent;color:#f1e9da;border:1.5px solid #4a4336}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;padding:64px 72px 80px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:4px;color:#c9a45c;font-weight:700;margin-bottom:22px}
+h1{font-family:Anton;font-weight:400;font-size:132px;line-height:.92;letter-spacing:1px}
+.lead{font-size:19px;line-height:1.6;color:#b9ae9a;max-width:520px;margin:28px 0 34px}
+.cta{display:flex;gap:14px}
+.stats{display:flex;gap:48px;margin-top:48px;padding-top:28px;border-top:1px solid #2a2620}
+.stats div{font-size:13px;color:#8d826f}.stats b{display:block;font-family:Anton;font-weight:400;font-size:38px;color:#f1e9da;letter-spacing:1px}
+.visual{position:relative;height:600px;border-radius:28px;overflow:hidden;background:#1a1712}
+.pole{position:absolute;right:-60px;top:-40px;width:260px;height:720px;transform:rotate(12deg);background:repeating-linear-gradient(-45deg,#b3322b 0 34px,#f1e9da 34px 68px,#1f3a63 68px 102px,#f1e9da 102px 136px);opacity:.9;box-shadow:inset 30px 0 40px rgba(0,0,0,.45),inset -20px 0 30px rgba(255,255,255,.2)}
+.mono{position:absolute;left:30px;bottom:-60px;font-family:Anton;font-size:420px;line-height:1;color:transparent;-webkit-text-stroke:2px #3a3328}
+.card{position:absolute;left:36px;top:40px;width:380px;background:#f1e9da;color:#14120e;border-radius:22px;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.card h3{font-size:20px;font-weight:800}.card p{font-size:13px;color:#6f6656;margin-top:4px}
+.barbers{display:flex;gap:10px;margin:18px 0}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.av.on{outline:3px solid #c9a45c;outline-offset:2px}
+.lbl{font-size:11px;letter-spacing:2px;font-weight:700;color:#8d826f;margin:6px 0 8px}
+.days,.slots{display:grid;gap:8px}.days{grid-template-columns:repeat(5,1fr)}.slots{grid-template-columns:repeat(3,1fr)}
+.d,.s{border:1.5px solid #d9cfbd;border-radius:12px;text-align:center;padding:9px 0;font-size:13px;font-weight:600}
+.d small{display:block;font-size:10px;color:#8d826f;font-weight:600}
+.sel{background:#14120e;color:#f1e9da;border-color:#14120e}.sel small{color:#c9a45c}
+.s.off{color:#bdb3a0;text-decoration:line-through}
+.confirm{margin-top:18px;background:#14120e;color:#f1e9da;border-radius:14px;padding:15px;text-align:center;font-weight:700;font-size:15px}
+.menu{padding:80px 72px;border-top:1px solid #2a2620;display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+h2{font-family:Anton;font-weight:400;font-size:72px;line-height:1}
+.row{display:flex;align-items:baseline;gap:14px;padding:20px 0;border-bottom:1px solid #2a2620;font-size:20px;font-weight:600}
+.row i{flex:1;border-bottom:2px dotted #4a4336;transform:translateY(-6px)}
+.row span{font-size:14px;color:#8d826f;font-weight:500;display:block;margin-top:4px}
+.row b{font-family:Anton;font-weight:400;font-size:28px;color:#c9a45c}
+@media(max-width:600px){
+ nav{padding:20px}.links,.nav-btn{display:none}.logo{font-size:28px}
+ .burger{display:block!important}
+ .hero{grid-template-columns:1fr;padding:32px 20px;gap:32px}
+ h1{font-size:76px}.lead{font-size:16px;margin:20px 0 24px}
+ .cta .btn{padding:13px 20px;font-size:14px}
+ .stats{gap:24px;margin-top:32px}.stats b{font-size:28px}
+ .visual{height:520px}.card{left:16px;right:16px;width:auto;top:24px}
+ .menu{grid-template-columns:1fr;padding:48px 20px}
+}
+.burger{display:none;width:28px}.burger i{display:block;height:3px;background:#f1e9da;margin:5px 0;border-radius:2px}
+</style></head><body>
+<nav><div class="logo">FADE<b>&amp;</b>CO.</div><div class="links"><span>Cuts</span><span>Beards</span><span>Shop</span><span>Visit us</span></div><span class="btn nav-btn">Book now</span><div class="burger"><i></i><i></i><i></i></div></nav>
+<section class="hero">
+ <div>
+  <div class="eyebrow">SHOREDITCH · EST. 2019</div>
+  <h1>SHARP CUTS.<br><span class="brass">NO WAITING.</span></h1>
+  <p class="lead">Pick your barber, pick your time, walk straight into the chair. Skin fades, classic cuts and hot towel shaves in the heart of East London.</p>
+  <div class="cta"><span class="btn">Book a chair</span><span class="btn ghost">See prices</span></div>
+  <div class="stats"><div><b>4.9★</b>Average rating</div><div><b>0 MIN</b>Wait when booked</div><div><b>7</b>Master barbers</div></div>
+ </div>
+ <div class="visual"><div class="mono">F&amp;</div><div class="pole"></div>
+  <div class="card"><h3>Book in 30 seconds</h3><p>Choose your barber</p>
+   <div class="barbers"><div class="av on" style="background:#b3322b">LE</div><div class="av" style="background:#1f3a63">MA</div><div class="av" style="background:#5b4a2e">JO</div><div class="av" style="background:#2e5b4a">SA</div><div class="av" style="background:#6b3a5b">RI</div></div>
+   <div class="lbl">DAY</div><div class="days"><div class="d"><small>MON</small>14</div><div class="d sel"><small>TUE</small>15</div><div class="d"><small>WED</small>16</div><div class="d"><small>THU</small>17</div><div class="d"><small>FRI</small>18</div></div>
+   <div class="lbl" style="margin-top:14px">TIME</div><div class="slots"><div class="s off">10:00</div><div class="s">11:30</div><div class="s off">13:00</div><div class="s sel">14:30</div><div class="s">16:00</div><div class="s">17:30</div></div>
+   <div class="confirm">Confirm 14:30 with Leo →</div></div>
+ </div>
+</section>
+<section class="menu"><div><div class="eyebrow">THE MENU</div><h2>NO SURPRISES.<br><span class="brass">JUST PRICES.</span></h2></div>
+<div><div class="row"><div>Skin fade<span>Clippers, scissors, sharp finish · 45 min</span></div><i></i><b>£28</b></div>
+<div class="row"><div>Classic cut<span>Scissor cut and style · 40 min</span></div><i></i><b>£24</b></div>
+<div class="row"><div>Beard sculpt<span>Shape, line-up, hot towel · 25 min</span></div><i></i><b>£16</b></div>
+<div class="row"><div>Hot towel shave<span>Straight razor, the full ritual · 35 min</span></div><i></i><b>£22</b></div></div></section>
+</body></html>
