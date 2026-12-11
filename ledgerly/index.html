@@ -1,58 +1,251 @@
-<!doctype html><html><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledgerly — Invoicing for small businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#f5f6fa;color:#161a2e;font-family:Inter,sans-serif;display:grid;grid-template-columns:248px 1fr;height:900px;overflow:hidden}
-aside{background:#151936;color:#b9bdd9;padding:26px 18px;display:flex;flex-direction:column}
+body{background:#f5f6fa;color:#161a2e;font-family:Inter,sans-serif;display:grid;grid-template-columns:248px 1fr;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+aside{background:#151936;color:#b9bdd9;padding:26px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;padding:0 10px 28px}
 .logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#7c6cff,#4f46e5);display:grid;place-items:center;font-style:normal;font-size:16px}
-.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:500;margin-bottom:2px}
-.nav a.on{background:#262b55;color:#fff}.nav a span{width:16px;height:16px;border-radius:4px;border:2px solid currentColor;opacity:.8}
-.nav .badge{margin-left:auto;background:#7c6cff;color:#fff;font-size:11px;border-radius:999px;padding:2px 8px}
+.nav button{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:500;margin-bottom:2px;width:100%;text-align:left;color:#b9bdd9;transition:.15s}
+.nav button:hover{background:#1f2449;color:#fff}
+.nav button.on{background:#262b55;color:#fff}.nav button span{width:16px;height:16px;border-radius:4px;border:2px solid currentColor;opacity:.8}
+.nav .badge{margin-left:auto;background:#7c6cff;color:#fff;font-size:11px;border-radius:999px;padding:2px 8px;font-style:normal}
 .up{margin-top:auto;background:#1f2449;border-radius:14px;padding:16px;font-size:13px}.up b{color:#fff;display:block;margin-bottom:4px}
-.up div{margin-top:12px;background:#7c6cff;color:#fff;text-align:center;border-radius:9px;padding:9px;font-weight:700}
-main{padding:24px 36px;overflow:hidden}
+.up button{margin-top:12px;width:100%;background:#7c6cff;color:#fff;text-align:center;border-radius:9px;padding:9px;font-weight:700}
+.up button:hover{background:#6a5af0}
+main{padding:24px 36px 48px;min-width:0}
 .top{display:flex;align-items:center;gap:16px;margin-bottom:26px}
 .top h1{font-size:26px;font-weight:800;letter-spacing:-.5px}.top p{font-size:14px;color:#6b7194}
-.search{margin-left:auto;background:#fff;border:1px solid #e3e5ef;border-radius:10px;padding:10px 14px;width:280px;font-size:14px;color:#9aa0bd}
-.new{background:#4f46e5;color:#fff;font-weight:700;border-radius:10px;padding:11px 18px;font-size:14px}
-.me{width:40px;height:40px;border-radius:50%;background:#ffb86b;display:grid;place-items:center;font-weight:800;font-size:14px}
+.search{margin-left:auto;background:#fff;border:1px solid #e3e5ef;border-radius:10px;padding:10px 14px;width:280px;font-size:14px}
+.search:focus{outline:none;border-color:#7c6cff}
+.new{background:#4f46e5;color:#fff;font-weight:700;border-radius:10px;padding:11px 18px;font-size:14px;white-space:nowrap}
+.new:hover{background:#4338ca}
+.me{width:40px;height:40px;border-radius:50%;background:#ffb86b;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.burger{display:none;width:40px;height:40px;border-radius:10px;background:#151936;flex:none}.burger i{display:block;width:18px;height:2px;background:#fff;margin:4px auto}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
 .k{background:#fff;border:1px solid #e9ebf3;border-radius:16px;padding:18px 20px}
 .k small{font-size:13px;color:#6b7194;font-weight:500}.k b{display:block;font-size:28px;font-weight:800;letter-spacing:-1px;margin:6px 0 4px}
 .up1{font-size:12px;font-weight:700;color:#12a150}.dn{font-size:12px;font-weight:700;color:#e5484d}
 .row2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:20px}
-.panel{background:#fff;border:1px solid #e9ebf3;border-radius:16px;padding:20px}
-.panel h3{font-size:16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.panel h3 span{font-size:12px;color:#6b7194;font-weight:500;background:#f2f3f8;border-radius:8px;padding:5px 10px}
+.panel{background:#fff;border:1px solid #e9ebf3;border-radius:16px;padding:20px;min-width:0}
+.panel h3{font-size:16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel h3 .tag,.panel h3 button.tag{font-size:12px;color:#6b7194;font-weight:500;background:#f2f3f8;border-radius:8px;padding:5px 10px}
+.panel h3 button.tag:hover{background:#e6e8f2;color:#161a2e}
 .legend{display:flex;gap:16px;font-size:12px;color:#6b7194;margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .client{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f1f6;font-size:14px}
-.client:last-child{border:0}.client .av{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px}
+.client:last-child{border:0}.av{width:34px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px;flex:none;border-radius:10px;height:34px}
 .client small{display:block;font-size:12px;color:#6b7194}.client b{margin-left:auto}
 .bar{height:6px;background:#f0f1f6;border-radius:9px;margin-top:4px;width:120px}.bar i{display:block;height:100%;border-radius:9px;background:#7c6cff}
-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;min-width:620px}
 th{text-align:left;font-size:12px;color:#6b7194;font-weight:600;padding:10px 8px;border-bottom:1px solid #eceef5}
 td{padding:12px 8px;border-bottom:1px solid #f3f4f8}
-.st{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
-.paid{background:#e6f6ec;color:#12a150}.due{background:#fff4e0;color:#c27c0e}.late{background:#fde8e8;color:#e5484d}
-</style></head><body>
-<aside><div class="logo"><i>L</i>Ledgerly</div>
-<div class="nav"><a class="on"><span></span>Dashboard</a><a><span></span>Invoices<em class="badge">3</em></a><a><span></span>Clients</a><a><span></span>Expenses</a><a><span></span>Reports</a><a><span></span>Settings</a></div>
-<div class="up"><b>Tax return ready</b>Your 2026 summary is ready to send to your accountant.<div>Export summary</div></div></aside>
+tr.click{cursor:pointer}tr.click:hover td{background:#fafaff}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.paid{background:#e6f6ec;color:#12a150}.due{background:#fff4e0;color:#c27c0e}.late{background:#fde8e8;color:#e5484d}.draft{background:#eef0f6;color:#6b7194}
+.act{font-size:12px;font-weight:700;color:#4f46e5;padding:5px 10px;border-radius:8px;background:#efeefe;white-space:nowrap}
+.act:hover{background:#e2dffe}
+.filters{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.fl{font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;background:#f2f3f8;color:#6b7194}
+.fl.on{background:#161a2e;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cc{background:#fff;border:1px solid #e9ebf3;border-radius:16px;padding:20px}
+.cc .av{width:44px;height:44px;font-size:15px;margin-bottom:14px}
+.cc h4{font-size:16px}.cc p{font-size:13px;color:#6b7194;margin:4px 0 14px}
+.cc .line{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid #f3f4f8}
+.empty{padding:40px;text-align:center;color:#6b7194}
+.overlay{position:fixed;inset:0;background:rgba(21,25,54,.5);display:none;place-items:center;z-index:50;padding:20px}
+.overlay.show{display:grid}
+.modal{background:#fff;border-radius:20px;padding:28px;width:100%;max-width:520px;max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.modal h2{font-size:22px;font-weight:800;margin-bottom:4px}.modal .sub{color:#6b7194;font-size:14px;margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:600;color:#3a3f5c;margin:14px 0 6px}
+.inp{width:100%;border:1px solid #e3e5ef;border-radius:10px;padding:11px 12px;font-size:14px;background:#fff}
+.inp:focus{outline:none;border-color:#7c6cff;box-shadow:0 0 0 3px #efeefe}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.items .it{display:grid;grid-template-columns:1fr 70px 100px 28px;gap:8px;margin-bottom:8px}
+.add{font-size:13px;font-weight:700;color:#4f46e5;margin-top:4px}
+.rm{color:#9aa0bd;font-size:18px}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-top:18px;padding-top:14px;border-top:1px solid #eceef5}
+.mb{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.ghost{border:1px solid #e3e5ef;border-radius:10px;padding:11px 18px;font-weight:600;font-size:14px}
+.err{color:#e5484d;font-size:13px;margin-top:10px;min-height:16px}
+.inv-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.inv-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f3f4f8;font-size:14px}
+.toast{position:fixed;right:24px;bottom:24px;background:#161a2e;color:#fff;padding:14px 18px;border-radius:12px;font-weight:600;font-size:14px;transform:translateY(120px);opacity:0;transition:.3s;z-index:60}
+.toast.show{transform:none;opacity:1}
+.settings{max-width:560px}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #f3f4f8;font-size:14px}
+.tg{width:42px;height:24px;border-radius:999px;background:#d6d9e6;position:relative;transition:.2s}
+.tg:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on{background:#4f46e5}.tg.on:after{left:21px}
+.rep{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hbar{display:flex;align-items:center;gap:12px;font-size:13px;margin:10px 0}.hbar span{width:110px;color:#6b7194}.hbar div{flex:1;background:#f0f1f6;border-radius:6px;height:10px}.hbar i{display:block;height:100%;border-radius:6px;background:#4f46e5}
+.scrim{display:none}
+@media(max-width:1100px){.kpis{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}.cards,.rep{grid-template-columns:1fr 1fr}.search{width:200px}}
+@media(max-width:760px){
+ body{grid-template-columns:1fr}
+ aside{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:40;transform:translateX(-100%);transition:transform .25s}
+ aside.open{transform:none}
+ .scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:39}
+ main{padding:16px}
+ .burger{display:block}
+ .top{flex-wrap:wrap;gap:10px}.top>div:first-of-type{flex:1;min-width:0}.top h1{font-size:20px}
+ .search{order:5;width:100%;margin:0}.me{display:none}
+ .kpis{gap:10px}.k{padding:14px}.k b{font-size:22px}
+ .cards,.rep{grid-template-columns:1fr}
+ .two{grid-template-columns:1fr}
+ .items .it{grid-template-columns:1fr 54px 80px 24px}
+}
+</style>
+</head>
+<body>
+<aside id="side"><div class="logo"><i>L</i>Ledgerly</div>
+<div class="nav" id="nav">
+ <button data-v="dash" class="on"><span></span>Dashboard</button>
+ <button data-v="inv"><span></span>Invoices<em class="badge" id="badge">3</em></button>
+ <button data-v="cli"><span></span>Clients</button>
+ <button data-v="exp"><span></span>Expenses</button>
+ <button data-v="rep"><span></span>Reports</button>
+ <button data-v="set"><span></span>Settings</button>
+</div>
+<div class="up"><b>Tax return ready</b>Your 2026 summary is ready to send to your accountant.<button id="export">Export summary</button></div></aside>
+<div class="scrim" id="scrim"></div>
 <main>
-<div class="top"><div><h1>Good morning, Priya</h1><p>Here's how the business is doing this month.</p></div><div class="search">Search invoices, clients…</div><div class="new">+ New invoice</div><div class="me">PK</div></div>
-<div class="kpis">
-<div class="k"><small>Revenue this month</small><b>£18,420</b><span class="up1">▲ 12.4% vs Nov</span></div>
-<div class="k"><small>Outstanding</small><b>£3,150</b><span class="dn">3 invoices overdue</span></div>
-<div class="k"><small>Paid invoices</small><b>46</b><span class="up1">▲ 8 this week</span></div>
+<div class="top"><button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button><div><h1 id="title">Good morning, Priya</h1><p id="subtitle">Here's how the business is doing this month.</p></div><input class="search" id="search" placeholder="Search invoices, clients…"><button class="new" id="newBtn">+ New invoice</button><div class="me">PK</div></div>
+<div id="view"></div>
+</main>
+
+<div class="overlay" id="ov"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#4f46e5','#12a150','#e58a2e','#d6409f','#0ea5e9','#7c3aed'];
+let clients=[{n:"Bloom Studio",e:"hello@bloomstudio.co",c:0},{n:"Green Route Ltd",e:"accounts@greenroute.co.uk",c:1},{n:"Harbour Café",e:"mia@harbourcafe.uk",c:2},{n:"Nova Events",e:"team@novaevents.co",c:3}];
+let invoices=[
+ {id:1048,cl:"Bloom Studio",iss:"8 Dec",due:"22 Dec",items:[["Brand refresh",1,2400]],st:"due"},
+ {id:1047,cl:"Harbour Café",iss:"5 Dec",due:"19 Dec",items:[["Menu design",1,860]],st:"paid"},
+ {id:1046,cl:"Nova Events",iss:"18 Nov",due:"2 Dec",items:[["Event photography",1,1290]],st:"late"},
+ {id:1045,cl:"Green Route Ltd",iss:"14 Nov",due:"28 Nov",items:[["Website retainer",1,1500]],st:"late"},
+ {id:1044,cl:"Bloom Studio",iss:"10 Nov",due:"24 Nov",items:[["Social content",4,90]],st:"late"},
+ {id:1043,cl:"Harbour Café",iss:"2 Nov",due:"16 Nov",items:[["Photography",1,640]],st:"paid"},
+ {id:1042,cl:"Green Route Ltd",iss:"28 Oct",due:"11 Nov",items:[["Website retainer",1,1500]],st:"paid"}];
+let expenses=[["Adobe Creative Cloud","Software","2 Dec",56.98],["Train to Bristol","Travel","28 Nov",42.10],["Camera lens","Equipment","20 Nov",489],["Co-working pass","Office","1 Nov",180],["Google Workspace","Software","1 Nov",11.88]];
+let view="dash",filter="all",q="";
+const total=i=>i.items.reduce((s,x)=>s+x[1]*x[2],0);
+const lbl={paid:"Paid",due:"Due",late:"Overdue",draft:"Draft"};
+const colorOf=n=>COLORS[(clients.find(c=>c.n==n)||{c:5}).c%COLORS.length];
+const ini=n=>n.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+function rows(list){
+ if(!list.length)return `<tr><td colspan="7" class="empty">No invoices match.</td></tr>`;
+ return list.map(i=>`<tr class="click" data-open="${i.id}"><td><b>#INV-${i.id}</b></td><td>${esc(i.cl)}</td><td>${i.iss}</td><td>${i.due}</td><td><b>${fmt(total(i))}</b></td><td><span class="st ${i.st}">${lbl[i.st]}</span></td><td>${i.st!='paid'?`<button class="act" data-pay="${i.id}">Mark paid</button>`:''}</td></tr>`).join('');
+}
+const head=`<tr><th>Invoice</th><th>Client</th><th>Issued</th><th>Due</th><th>Amount</th><th>Status</th><th></th></tr>`;
+function match(i){const s=q.toLowerCase();return !s||i.cl.toLowerCase().includes(s)||String(i.id).includes(s)}
+function render(){
+ const out=invoices.filter(i=>i.st!='paid'&&i.st!='draft'),late=invoices.filter(i=>i.st=='late');
+ $('#badge').textContent=out.length;$('#badge').style.display=out.length?'':'none';
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==view));
+ const T={dash:["Good morning, Priya","Here's how the business is doing this month."],inv:["Invoices",`${invoices.length} invoices · ${fmt(out.reduce((s,i)=>s+total(i),0))} outstanding`],cli:["Clients",`${clients.length} active clients`],exp:["Expenses","Track what the business spends."],rep:["Reports","The numbers your accountant will ask for."],set:["Settings","Business details and preferences."]};
+ $('#title').textContent=T[view][0];$('#subtitle').textContent=T[view][1];
+ let h='';
+ if(view=='dash'){
+  const paidN=invoices.filter(i=>i.st=='paid').length;
+  h=`<div class="kpis"><div class="k"><small>Revenue this month</small><b>£18,420</b><span class="up1">▲ 12.4% vs Nov</span></div>
+<div class="k"><small>Outstanding</small><b>${fmt(out.reduce((s,i)=>s+total(i),0))}</b><span class="${late.length?'dn':'up1'}">${late.length?late.length+' invoice'+(late.length>1?'s':'')+' overdue':'Nothing overdue'}</span></div>
+<div class="k"><small>Paid invoices</small><b>${43+paidN}</b><span class="up1">▲ 8 this week</span></div>
 <div class="k"><small>Avg. days to get paid</small><b>9 days</b><span class="up1">▼ 3 days faster</span></div></div>
-<div class="row2"><div class="panel"><h3>Revenue vs expenses <span>Last 6 months</span></h3><div class="legend"><span><i style="background:#4f46e5"></i>Revenue</span><span><i style="background:#c9c5ff"></i>Expenses</span></div><svg viewBox="0 0 640 230" width="100%" height="230" style="margin-top:8px;font-family:Inter"><line x1="40" x2="640" y1="200" y2="200" stroke="#eef0f6"/><text x="30" y="204" text-anchor="end" font-size="11" fill="#9aa0bd">£0k</text><line x1="40" x2="640" y1="155" y2="155" stroke="#eef0f6"/><text x="30" y="159" text-anchor="end" font-size="11" fill="#9aa0bd">£5k</text><line x1="40" x2="640" y1="110" y2="110" stroke="#eef0f6"/><text x="30" y="114" text-anchor="end" font-size="11" fill="#9aa0bd">£10k</text><line x1="40" x2="640" y1="65" y2="65" stroke="#eef0f6"/><text x="30" y="69" text-anchor="end" font-size="11" fill="#9aa0bd">£15k</text><line x1="40" x2="640" y1="20" y2="20" stroke="#eef0f6"/><text x="30" y="24" text-anchor="end" font-size="11" fill="#9aa0bd">£20k</text><rect x="70" y="99.2" width="30" height="100.8" rx="6" fill="#4f46e5"/><rect x="106" y="145.1" width="30" height="54.9" rx="6" fill="#c9c5ff"/><text x="103" y="222" text-anchor="middle" font-size="12" fill="#6b7194">Jul</text><rect x="168" y="84.8" width="30" height="115.2" rx="6" fill="#4f46e5"/><rect x="204" y="138.8" width="30" height="61.199999999999996" rx="6" fill="#c9c5ff"/><text x="201" y="222" text-anchor="middle" font-size="12" fill="#6b7194">Aug</text><rect x="266" y="82.10000000000001" width="30" height="117.89999999999999" rx="6" fill="#4f46e5"/><rect x="302" y="144.2" width="30" height="55.800000000000004" rx="6" fill="#c9c5ff"/><text x="299" y="222" text-anchor="middle" font-size="12" fill="#6b7194">Sep</text><rect x="364" y="59.599999999999994" width="30" height="140.4" rx="6" fill="#4f46e5"/><rect x="400" y="133.39999999999998" width="30" height="66.60000000000001" rx="6" fill="#c9c5ff"/><text x="397" y="222" text-anchor="middle" font-size="12" fill="#6b7194">Oct</text><rect x="462" y="52.400000000000006" width="30" height="147.6" rx="6" fill="#4f46e5"/><rect x="498" y="136.1" width="30" height="63.9" rx="6" fill="#c9c5ff"/><text x="495" y="222" text-anchor="middle" font-size="12" fill="#6b7194">Nov</text><rect x="560" y="34.400000000000006" width="30" height="165.6" rx="6" fill="#4f46e5"/><rect x="596" y="128.89999999999998" width="30" height="71.10000000000001" rx="6" fill="#c9c5ff"/><text x="593" y="222" text-anchor="middle" font-size="12" fill="#6b7194">Dec</text><rect x="547" y="6" width="92" height="26" rx="8" fill="#161a2e"/><text x="593" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">£18.4k ▲12%</text></svg></div>
-<div class="panel"><h3>Top clients <span>This year</span></h3>
-<div class="client"><div class="av" style="background:#4f46e5">BS</div><div>Bloom Studio<small>14 invoices</small><div class="bar"><i style="width:90%"></i></div></div><b>£24.1k</b></div>
-<div class="client"><div class="av" style="background:#12a150">GR</div><div>Green Route Ltd<small>9 invoices</small><div class="bar"><i style="width:68%"></i></div></div><b>£18.3k</b></div>
-<div class="client"><div class="av" style="background:#e58a2e">HC</div><div>Harbour Café<small>11 invoices</small><div class="bar"><i style="width:44%"></i></div></div><b>£11.9k</b></div>
-<div class="client"><div class="av" style="background:#d6409f">NV</div><div>Nova Events<small>6 invoices</small><div class="bar"><i style="width:30%"></i></div></div><b>£8.2k</b></div></div></div>
-<div class="panel"><h3>Recent invoices <span>View all</span></h3><table><tr><th>Invoice</th><th>Client</th><th>Issued</th><th>Due</th><th>Amount</th><th>Status</th></tr>
-<tr><td><b>#INV-1048</b></td><td>Bloom Studio</td><td>8 Dec</td><td>22 Dec</td><td><b>£2,400</b></td><td><span class="st due">Due</span></td></tr>
-<tr><td><b>#INV-1047</b></td><td>Harbour Café</td><td>5 Dec</td><td>19 Dec</td><td><b>£860</b></td><td><span class="st paid">Paid</span></td></tr>
-<tr><td><b>#INV-1046</b></td><td>Nova Events</td><td>18 Nov</td><td>2 Dec</td><td><b>£1,290</b></td><td><span class="st late">Overdue</span></td></tr></table></div>
-</main></body></html>
+<div class="row2"><div class="panel"><h3>Revenue vs expenses <span class="tag">Last 6 months</span></h3><div class="legend"><span><i style="background:#4f46e5"></i>Revenue</span><span><i style="background:#c9c5ff"></i>Expenses</span></div>${chart()}</div>
+<div class="panel"><h3>Top clients <button class="tag" data-go="cli">View all</button></h3>${[["Bloom Studio",14,90,"24.1k"],["Green Route Ltd",9,68,"18.3k"],["Harbour Café",11,44,"11.9k"],["Nova Events",6,30,"8.2k"]].map(c=>`<div class="client"><div class="av" style="background:${colorOf(c[0])}">${ini(c[0])}</div><div>${c[0]}<small>${c[1]} invoices</small><div class="bar"><i style="width:${c[2]}%"></i></div></div><b>£${c[3]}</b></div>`).join('')}</div></div>
+<div class="panel"><h3>Recent invoices <button class="tag" data-go="inv">View all</button></h3><div class="tw"><table>${head}${rows(invoices.filter(match).slice(0,4))}</table></div></div>`;
+ }
+ if(view=='inv'){
+  const list=invoices.filter(i=>(filter=='all'||i.st==filter)&&match(i));
+  h=`<div class="panel"><h3>All invoices</h3><div class="filters">${[["all","All"],["due","Due"],["late","Overdue"],["paid","Paid"],["draft","Draft"]].map(f=>`<button class="fl ${filter==f[0]?'on':''}" data-f="${f[0]}">${f[1]} (${f[0]=='all'?invoices.length:invoices.filter(i=>i.st==f[0]).length})</button>`).join('')}</div><div class="tw"><table>${head}${rows(list)}</table></div></div>`;
+ }
+ if(view=='cli'){
+  const list=clients.filter(c=>!q||c.n.toLowerCase().includes(q.toLowerCase()));
+  h=`<div style="display:flex;justify-content:flex-end;margin-bottom:14px"><button class="ghost" id="addCl" style="background:#fff">+ Add client</button></div><div class="cards">${list.map(c=>{const inv=invoices.filter(i=>i.cl==c.n);const billed=inv.reduce((s,i)=>s+total(i),0);const owed=inv.filter(i=>i.st!='paid').reduce((s,i)=>s+total(i),0);return `<div class="cc"><div class="av" style="background:${COLORS[c.c%COLORS.length]}">${ini(c.n)}</div><h4>${esc(c.n)}</h4><p>${esc(c.e)}</p><div class="line"><span>Invoices</span><b>${inv.length}</b></div><div class="line"><span>Billed</span><b>${fmt(billed)}</b></div><div class="line"><span>Owed</span><b style="color:${owed?'#c27c0e':'#12a150'}">${fmt(owed)}</b></div><button class="act" style="margin-top:12px" data-newfor="${esc(c.n)}">New invoice</button></div>`}).join('')||'<div class="empty">No clients match.</div>'}</div>`;
+ }
+ if(view=='exp'){
+  const sum=expenses.reduce((s,e)=>s+e[3],0);
+  h=`<div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="k"><small>Spent this quarter</small><b>${fmt(sum)}</b></div><div class="k"><small>Biggest category</small><b>Equipment</b></div><div class="k"><small>Receipts saved</small><b>${expenses.length}</b></div></div>
+<div class="panel"><h3>Expenses <button class="tag" id="addEx">+ Add expense</button></h3><div class="tw"><table><tr><th>Item</th><th>Category</th><th>Date</th><th>Amount</th></tr>${expenses.map(e=>`<tr><td><b>${esc(e[0])}</b></td><td><span class="st draft">${esc(e[1])}</span></td><td>${e[2]}</td><td><b>${fmt(e[3])}</b></td></tr>`).join('')}</table></div></div>`;
+ }
+ if(view=='rep'){
+  const by={};invoices.forEach(i=>by[i.cl]=(by[i.cl]||0)+total(i));const mx=Math.max(...Object.values(by));
+  h=`<div class="rep"><div class="k"><small>Revenue (year)</small><b>£92,640</b><span class="up1">▲ 21% vs 2025</span></div><div class="k"><small>Expenses (year)</small><b>£21,380</b></div><div class="k"><small>Estimated profit</small><b>£71,260</b><span class="up1">Before tax</span></div></div>
+<div class="row2" style="margin-top:16px"><div class="panel"><h3>Revenue by client <span class="tag">Invoices on file</span></h3>${Object.entries(by).map(([k,v])=>`<div class="hbar"><span>${esc(k)}</span><div><i style="width:${v/mx*100}%;background:${colorOf(k)}"></i></div><b>${fmt(v)}</b></div>`).join('')}</div>
+<div class="panel"><h3>Downloads</h3>${["Profit & loss 2026","VAT summary Q4","Tax year summary"].map(r=>`<div class="client"><div class="av" style="background:#eef0f6;color:#4f46e5">⤓</div><div>${r}<small>PDF · ready</small></div><button class="act" style="margin-left:auto" data-dl="${r}">Download</button></div>`).join('')}</div></div>`;
+ }
+ if(view=='set'){
+  h=`<div class="panel settings"><h3>Business details</h3><label>Business name</label><input class="inp" value="Priya Kaur Design"><label>Email for invoices</label><input class="inp" value="priya@example.com"><div class="two"><div><label>Payment terms</label><select class="inp"><option>14 days</option><option>30 days</option><option>7 days</option></select></div><div><label>Currency</label><select class="inp"><option>GBP £</option><option>EUR €</option><option>USD $</option></select></div></div>
+<h3 style="margin-top:26px">Preferences</h3>${["Email me when an invoice is paid","Automatic payment reminders","Weekly summary email"].map((s,i)=>`<div class="sw">${s}<button class="tg ${i<2?'on':''}" aria-label="${s}"></button></div>`).join('')}<div class="mb"><button class="new" id="saveSet">Save changes</button></div></div>`;
+ }
+ $('#view').innerHTML=h;
+}
+function chart(){const d=[[11.2,6.1,"Jul"],[12.8,6.8,"Aug"],[13.1,6.2,"Sep"],[15.6,7.4,"Oct"],[16.4,7.1,"Nov"],[18.4,7.9,"Dec"]];let s=`<svg viewBox="0 0 640 230" width="100%" height="230" style="margin-top:8px;font-family:Inter">`;[0,5,10,15,20].forEach(v=>{const y=200-v*9;s+=`<line x1="40" x2="640" y1="${y}" y2="${y}" stroke="#eef0f6"/><text x="30" y="${y+4}" text-anchor="end" font-size="11" fill="#9aa0bd">£${v}k</text>`});d.forEach((m,i)=>{const x=70+i*98;s+=`<rect x="${x}" y="${200-m[0]*9}" width="30" height="${m[0]*9}" rx="6" fill="#4f46e5"><title>${m[2]} revenue £${m[0]}k</title></rect><rect x="${x+36}" y="${200-m[1]*9}" width="30" height="${m[1]*9}" rx="6" fill="#c9c5ff"><title>${m[2]} expenses £${m[1]}k</title></rect><text x="${x+33}" y="222" text-anchor="middle" font-size="12" fill="#6b7194">${m[2]}</text>`});return s+`<rect x="547" y="6" width="92" height="26" rx="8" fill="#161a2e"/><text x="593" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">£18.4k ▲12%</text></svg>`}
+// modals
+const ov=$('#ov'),md=$('#modal');const close=()=>ov.classList.remove('show');
+ov.onclick=e=>{if(e.target===ov)close()};document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+function newInvoice(pre){
+ let items=[["",1,""]];
+ const draw=()=>{const t=items.reduce((s,x)=>s+(+x[1]||0)*(+x[2]||0),0);
+  md.innerHTML=`<h2>New invoice</h2><p class="sub">#INV-${nextId()} · due in 14 days</p><label>Client</label><select class="inp" id="nCl">${clients.map(c=>`<option ${c.n==pre?'selected':''}>${esc(c.n)}</option>`).join('')}</select>
+<label>Line items</label><div class="items">${items.map((x,i)=>`<div class="it"><input class="inp" placeholder="Description" value="${esc(x[0])}" data-i="${i}" data-k="0"><input class="inp" type="number" min="1" value="${x[1]}" data-i="${i}" data-k="1" aria-label="Qty"><input class="inp" type="number" min="0" step="0.01" placeholder="£ price" value="${x[2]}" data-i="${i}" data-k="2"><button class="rm" data-rm="${i}" aria-label="Remove">×</button></div>`).join('')}</div><button class="add" id="addIt">+ Add line</button>
+<div class="total"><span>Total</span><span id="nTot">${fmt(t)}</span></div><div class="err" id="nErr"></div>
+<div class="mb"><button class="ghost" id="nDraft">Save draft</button><button class="new" id="nSend">Create & send</button></div>`;
+  md.querySelectorAll('.it input').forEach(inp=>inp.oninput=()=>{items[inp.dataset.i][inp.dataset.k]=inp.value;$('#nTot').textContent=fmt(items.reduce((s,x)=>s+(+x[1]||0)*(+x[2]||0),0))});
+  md.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(items.length>1){items.splice(+b.dataset.rm,1);pre=$('#nCl').value;draw()}});
+  $('#addIt').onclick=()=>{pre=$('#nCl').value;items.push(["",1,""]);draw()};
+  const save=st=>{const it=items.filter(x=>x[0].trim()&&+x[2]>0).map(x=>[x[0].trim(),+x[1]||1,+x[2]]);if(!it.length){$('#nErr').textContent='Add at least one line with a description and price.';return}
+   const id=nextId();invoices.unshift({id,cl:$('#nCl').value,iss:"11 Dec",due:"25 Dec",items:it,st});close();render();toast(st=='draft'?`Draft #INV-${id} saved`:`#INV-${id} created and sent to ${$('#nCl')?'':''}${invoices[0].cl} (demo)`)};
+  $('#nDraft').onclick=()=>save('draft');$('#nSend').onclick=()=>save('due');
+ };draw();ov.classList.add('show');
+}
+const nextId=()=>Math.max(...invoices.map(i=>i.id))+1;
+function openInv(id){const i=invoices.find(x=>x.id==id);
+ md.innerHTML=`<div class="inv-head"><div><h2>#INV-${i.id}</h2><p class="sub" style="margin:0">${esc(i.cl)} · issued ${i.iss} · due ${i.due}</p></div><span class="st ${i.st}">${lbl[i.st]}</span></div>${i.items.map(x=>`<div class="inv-line"><span>${esc(x[0])} × ${x[1]}</span><b>${fmt(x[1]*x[2])}</b></div>`).join('')}<div class="total"><span>Total</span><span>${fmt(total(i))}</span></div>
+<div class="mb">${i.st=='late'?`<button class="ghost" id="remind">Send reminder</button>`:''}${i.st!='paid'?`<button class="new" id="mp">Mark as paid</button>`:`<button class="ghost" id="cl">Close</button>`}</div>`;
+ ov.classList.add('show');
+ $('#mp')&&($('#mp').onclick=()=>{pay(id);close()});$('#cl')&&($('#cl').onclick=close);
+ $('#remind')&&($('#remind').onclick=()=>{close();toast(`Reminder sent to ${i.cl} (demo)`)});
+}
+function pay(id){const i=invoices.find(x=>x.id==id);i.st='paid';render();toast(`#INV-${id} marked as paid · ${fmt(total(i))}`)}
+function addClient(){md.innerHTML=`<h2>Add client</h2><p class="sub">They'll show up when you create invoices.</p><label>Name</label><input class="inp" id="cN" placeholder="Company or person"><label>Email</label><input class="inp" id="cE" type="email" placeholder="accounts@company.com"><div class="err" id="cErr"></div><div class="mb"><button class="ghost" id="cX">Cancel</button><button class="new" id="cS">Add client</button></div>`;ov.classList.add('show');$('#cN').focus();
+ $('#cX').onclick=close;$('#cS').onclick=()=>{const n=$('#cN').value.trim(),e=$('#cE').value.trim();if(!n||!/^\S+@\S+\.\S+$/.test(e)){$('#cErr').textContent='Enter a name and a valid email.';return}clients.push({n,e,c:clients.length});close();render();toast(`${n} added`)}}
+function addExpense(){md.innerHTML=`<h2>Add expense</h2><label>What was it?</label><input class="inp" id="eN" placeholder="e.g. Printer ink"><div class="two"><div><label>Category</label><select class="inp" id="eC"><option>Software</option><option>Travel</option><option>Equipment</option><option>Office</option></select></div><div><label>Amount (£)</label><input class="inp" id="eA" type="number" min="0" step="0.01"></div></div><div class="err" id="eErr"></div><div class="mb"><button class="ghost" id="eX">Cancel</button><button class="new" id="eS">Save expense</button></div>`;ov.classList.add('show');
+ $('#eX').onclick=close;$('#eS').onclick=()=>{const n=$('#eN').value.trim(),a=+$('#eA').value;if(!n||!(a>0)){$('#eErr').textContent='Enter a description and an amount.';return}expenses.unshift([n,$('#eC').value,"11 Dec",a]);close();render();toast('Expense saved')}}
+// events
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;filter='all';render();side(false)};
+$('#newBtn').onclick=()=>newInvoice();
+$('#export').onclick=()=>toast('Tax summary exported (demo)');
+$('#search').oninput=e=>{q=e.target.value;if(view!='cli'&&view!='dash'&&view!='inv')view='inv';render()};
+$('#view').onclick=e=>{const t=e.target;
+ const p=t.closest('[data-pay]');if(p){e.stopPropagation();pay(+p.dataset.pay);return}
+ const g=t.closest('[data-go]');if(g){view=g.dataset.go;render();return}
+ const f=t.closest('[data-f]');if(f){filter=f.dataset.f;render();return}
+ const o=t.closest('[data-open]');if(o){openInv(+o.dataset.open);return}
+ const nf=t.closest('[data-newfor]');if(nf){newInvoice(nf.dataset.newfor);return}
+ const dl=t.closest('[data-dl]');if(dl){toast(`${dl.dataset.dl} downloaded (demo)`);return}
+ if(t.closest('#addCl')){addClient();return}if(t.closest('#addEx')){addExpense();return}
+ const tg=t.closest('.tg');if(tg){tg.classList.toggle('on');return}
+ if(t.closest('#saveSet'))toast('Settings saved');
+};
+const side=o=>{$('#side').classList.toggle('open',o);$('#scrim').classList.toggle('open',o)};
+$('#burger').onclick=()=>side(true);$('#scrim').onclick=()=>side(false);
+render();
+</script>
+</body>
+</html>
